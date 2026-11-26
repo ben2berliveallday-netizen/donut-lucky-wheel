@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "donut_lucky_wheel",
+  "version": "${version}",
+  "name": "Donut Lucky Wheel",
+  "description": "A client-side 70/30 prize wheel for tracking your Donut SMP 2,000,000 coin spins.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.donutluckywheel.client.DonutLuckyWheelClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

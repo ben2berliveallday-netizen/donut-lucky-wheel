@@ -1,0 +1,15 @@
+EASIEST WAY TO GET THE JAR (NO GRADLE INSTALL NEEDED)
+
+1. Create a free GitHub account at https://github.com/ if you do not have one.
+2. Click the + button on GitHub and choose New repository. Name it donut-lucky-wheel.
+3. Upload the contents of this folder to that repository (not the ZIP file itself).
+4. Open the repository's Actions tab.
+5. Choose "Build Donut Lucky Wheel" on the left, then click "Run workflow".
+6. Wait for the run to finish with a green check mark.
+7. Open the finished run and download the artifact named
+   donut-lucky-wheel-fabric-1.21.11. It contains the .jar file.
+8. For Modrinth, create a Mod project, select Fabric and Minecraft 1.21.11,
+   then upload the JAR. Declare Fabric API as a required dependency.
+
+This workflow builds the project on GitHub's servers. The JAR has not been
+built or tested in this offline environment.
