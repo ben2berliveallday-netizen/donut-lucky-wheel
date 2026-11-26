@@ -98,25 +98,31 @@ public final class LuckyWheelScreen extends Screen {
     }
 
     private void drawWheel(GuiGraphics graphics, int centerX, int centerY, float angle) {
-        graphics.pose().pushPose();
-        graphics.pose().translate(centerX, centerY, 0.0f);
-        graphics.pose().mulPose(Axis.ZP.rotationDegrees(angle));
+        // Draw the rotating wheel with ordinary 2D fills. Minecraft 1.21.11 uses
+        // a 2D matrix stack here, so avoid the older pushPose/mulPose API.
+        final int outerRadius = 82;
+        final int innerRadius = 17;
 
-        // Twelve rotating colored spokes make a simple, dependency-free wheel graphic.
+        // Colored radial spokes, rotated mathematically around the wheel center.
         for (int i = 0; i < WHEEL_COLORS.length; i++) {
-            graphics.pose().pushPose();
-            graphics.pose().mulPose(Axis.ZP.rotationDegrees(i * 30.0f));
-            graphics.fill(-7, -82, 7, -13, WHEEL_COLORS[i]);
-            graphics.pose().popPose();
+            double radians = Math.toRadians(angle + i * 30.0);
+            double cos = Math.cos(radians);
+            double sin = Math.sin(radians);
+            for (int r = innerRadius; r <= outerRadius; r += 2) {
+                int x = centerX + (int) Math.round(cos * r);
+                int y = centerY + (int) Math.round(sin * r);
+                graphics.fill(x - 3, y - 3, x + 4, y + 4, WHEEL_COLORS[i]);
+            }
         }
-        graphics.fill(-65, -65, 65, 65, 0xFF20202A);
-        graphics.fill(-58, -58, 58, 58, 0xFF3B3B4A);
-        graphics.fill(-28, -28, 28, 28, 0xFFFFD45A);
-        graphics.fill(-19, -19, 19, 19, 0xFF292936);
-        graphics.pose().popPose();
 
-        graphics.fill(centerX - 72, centerY - 89, centerX + 72, centerY - 85, 0xFFFFFFFF);
-        graphics.fill(centerX - 72, centerY + 85, centerX + 72, centerY + 89, 0xFF20202A);
+        // Dark hub and center cap.
+        graphics.fill(centerX - 15, centerY - 15, centerX + 16, centerY + 16, 0xFF20202A);
+        graphics.fill(centerX - 10, centerY - 10, centerX + 11, centerY + 11, 0xFFFFD45A);
+        graphics.fill(centerX - 5, centerY - 5, centerX + 6, centerY + 6, 0xFF292936);
+
+        // Small pointer and outer accent marks.
+        graphics.fill(centerX - 5, centerY - outerRadius - 10,
+                centerX + 6, centerY - outerRadius + 2, 0xFFFFFFFF);
     }
 
     @Override
